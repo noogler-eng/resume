@@ -51,12 +51,12 @@
 % topsep must never be shrunk below the default: \resumeSubheading ends
 % with \vspace{-5pt}, and a small topsep lets that pull the first bullet
 % up onto the heading line so the two print on top of each other.
-\setlist[itemize,1]{leftmargin=*, parsep=0pt, itemsep=4pt}
-\setlist[itemize,2]{parsep=0pt, topsep=9pt, itemsep=2pt}
+\setlist[itemize,1]{leftmargin=*, parsep=0pt, itemsep=7pt}
+\setlist[itemize,2]{parsep=0pt, topsep=9pt, itemsep=4.5pt}
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
+  \vspace{2pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 %-------------------------
@@ -92,6 +92,8 @@
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 
+\linespread{1.07}
+
 \begin{document}
 
 %----------HEADING-----------------
@@ -107,15 +109,15 @@
 
 %-----------SUMMARY-----------------
 \section{Summary}
-\small Full-stack software engineer with 1+ year at Clear (formerly ClearTax), building GraphQL and FastAPI services and React Native / Android features; cut AI chatbot latency by 67\%. Member of a winning team (top 3 of 40+) in Clear's largest internal hackathon; 550+ DSA problems solved.
+\small Full-stack software engineer with 1+ year at Clear, building GraphQL and FastAPI services and React Native apps. Cut AI chatbot latency by 67\%; internal hackathon winner; 550+ DSA problems solved.
 
 %--------SKILLS------------
 \section{Skills}
 \small
-\textbf{Languages:} TypeScript, JavaScript, Python, SQL, Java, C++ \\
+\textbf{Languages:} TypeScript, JavaScript, Python, SQL \\
 \textbf{Frontend and Mobile:} React.js, Next.js, React Native, Android, iOS, NativeWind \\
 \textbf{Backend:} Node.js, FastAPI, GraphQL, REST APIs, WebSockets, Caching, Prisma \\
-\textbf{Databases, Cloud and Tools:} PostgreSQL, MongoDB, DuckDB, AWS, Docker, CI/CD, Git, GitHub, Postman, Cursor \\
+\textbf{Databases, Cloud and Tools:} PostgreSQL, MongoDB, DuckDB, AWS, Docker, CI/CD, Postman \\
 \textbf{AI:} Generative AI, Prompt Engineering, LangChain, Model Context Protocol (MCP) servers \\
 \textbf{CS Fundamentals:} Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks
 
@@ -127,8 +129,9 @@
     {Software Engineer}{Nov 2025 -- Present}
     \resumeItemListStart
       \resumeItem{Cut \textbf{AI chatbot} latency by \textbf{67\%} (18s to 6s) through model switching, caching and prompt tuning.}
-      \resumeItem{Achieved \textbf{90\%+ accuracy} parsing crypto exchange tax files using templates, surfacing errors across services to the frontend.}
-      \resumeItem{Introduced \textbf{GraphQL} in the \textbf{React Native} app, replacing multiple API calls and endpoints with one read endpoint.}
+      \resumeItem{Achieved \textbf{90\%+ accuracy} parsing crypto tax files using templates and cross-service error reporting.}
+      \resumeItem{Introduced \textbf{GraphQL} in the \textbf{React Native} app, merging multiple API calls into one read endpoint.}
+      \resumeItem{\textbf{Hardened app and website security} by fixing \textbf{vulnerabilities} in production systems.}
       \resumeItem{Used \textbf{DuckDB} for on-the-fly computations, lowering API latency and simplifying logic.}
       \resumeItem{Upgraded \textbf{Java 12 to 17} and migrated the app to React Native's \textbf{New Architecture}.}
       \resumeItem{Debugged and fixed \textbf{payment-related} production bugs in a large codebase.}
@@ -150,8 +153,8 @@
   \expSubheading
     {Splitmate}{TypeScript, React Native, NativeWind}{\href{https://github.com/noogler-eng/expense-tracker}{github.com/noogler-eng/expense-tracker}}
     \resumeItemListStart
-      \resumeItem{Developed an Android expense-sharing app with bill splitting, payments between friends and \textbf{offline-first} local storage.}
-      \resumeItem{Kept the app small so it runs smoothly on low-resource devices, and added one-tap sharing of formatted history to WhatsApp.}
+      \resumeItem{Built an Android expense-splitting app with friend payments and \textbf{offline-first} local storage.}
+      \resumeItem{Kept it lightweight for low-end devices and added one-tap history sharing to WhatsApp.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -161,7 +164,7 @@
   \expSubheading
     {Clear Hackathon Season 4, Winning Team}{Team ``Stop Loss'', Rs.~1,75,000 prize}{2026}
     \resumeItemListStart
-      \resumeItem{One of 3 winners among \textbf{40+} cross-functional teams; built with a 5-member team, and winning projects were taken into production.}
+      \resumeItem{One of 3 winners among \textbf{40+} teams, in a 5-member team; winning projects went to production.}
     \resumeItemListEnd
   \expSubheading
     {Problem Solving}{LeetCode}{}
