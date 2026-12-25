@@ -4,16 +4,15 @@
 % License : MIT
 %------------------------
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage[pdftex]{hyperref}
+\usepackage{hyperref}
 \usepackage{fancyhdr}
 \usepackage{xcolor}
 \hypersetup{
@@ -22,6 +21,13 @@
     citecolor={blue!50!black},
     urlcolor={blue!80!black}
 }
+
+% Makes the PDF's text copy out correctly for ATS parsers (pdfLaTeX only).
+\usepackage{iftex}
+\ifpdftex
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -42,13 +48,11 @@
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% List spacing. Both topsep and itemsep are tuned so the first bullet and
-% the following bullets sit at the same ~16pt rhythm.
 % topsep must never be shrunk below the default: \resumeSubheading ends
 % with \vspace{-5pt}, and a small topsep lets that pull the first bullet
 % up onto the heading line so the two print on top of each other.
-\setlist[itemize,1]{leftmargin=*, parsep=0pt, itemsep=9pt}
-\setlist[itemize,2]{parsep=0pt, topsep=9pt, itemsep=6pt}
+\setlist[itemize,1]{leftmargin=*, parsep=0pt, itemsep=4pt}
+\setlist[itemize,2]{parsep=0pt, topsep=9pt, itemsep=2pt}
 
 % Sections formatting
 \titleformat{\section}{
@@ -80,7 +84,6 @@
 
 \newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
 
-% \small so the marker matches the \small text of \resumeItem
 \renewcommand{\labelitemii}{\small$\circ$}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
@@ -88,47 +91,48 @@
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-%-------------------------------------------
-% ------------Resume Starts Below-----------
-%-------------------------------------------
 
 \begin{document}
 
 %----------HEADING-----------------
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\Huge Sharad Poddar} & Bengaluru, India \\
-  \href{mailto:sharadpoddar1001@gmail.com}{sharadpoddar1001@gmail.com} & Mobile: +91 7737245021 \\
-  & GitHub: \href{https://github.com/noogler-eng}{sharadpoddar} \\
-  & LeetCode: \href{https://leetcode.com/u/sharadpoddar1001/}{sharadpoddar1001} \\
-  & LinkedIn: \href{https://www.linkedin.com/in/sharad-poddar-895985283/}{sharadpoddar} \\
-\end{tabular*}
+% Single column, full URLs: ATS parsers read the visible text, not the link.
+\begin{center}
+  {\Huge \textbf{Sharad Poddar}} \\ \vspace{3pt}
+  \small Software Engineer $|$ Bengaluru, India $|$ +91 7737245021 $|$
+  \href{mailto:sharadpoddar1001@gmail.com}{sharadpoddar1001@gmail.com} \\
+  \href{https://github.com/noogler-eng}{github.com/noogler-eng} $|$
+  \href{https://www.linkedin.com/in/sharad-poddar-895985283/}{linkedin.com/in/sharad-poddar-895985283} $|$
+  \href{https://leetcode.com/u/sharadpoddar1001/}{leetcode.com/u/sharadpoddar1001}
+\end{center}
 
+%-----------SUMMARY-----------------
+\section{Summary}
+\small Full-stack software engineer with 1+ year at Clear (formerly ClearTax), building GraphQL and FastAPI services and React Native / Android features; cut AI chatbot latency by 67\%. Member of a winning team (top 3 of 40+) in Clear's largest internal hackathon; 550+ DSA problems solved.
 
 %--------SKILLS------------
 \section{Skills}
-\textbf{Languages:} Typescript, JavaScript, Python, SQL, Java, C++ \\
-\textbf{Frameworks/Technologies:} React.js, Next.js, React Native, Node.js, FastAPI, GraphQL, Prisma, MongoDB, MCP-servers, Langchain \\
-\textbf{Developer Tools:} GitHub, Docker, Postman, Cursor, AWS, Postgres \\
-\textbf{Core CS:} OOPS, Computer Networks, TCP/IP networks, DBMS, SQL, OS, Gen AI.
-
-%-----------EDUCATION-----------------
-\section{Education}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Dayananda Sagar College of Engineering}{Bengaluru, KA}
-    {B.E in Information Science (VTU);  SGPA: 9.0}{2022 -- 2026}
-\resumeSubHeadingListEnd
+\small
+\textbf{Languages:} TypeScript, JavaScript, Python, SQL, Java, C++ \\
+\textbf{Frontend and Mobile:} React.js, Next.js, React Native, Android, iOS, NativeWind \\
+\textbf{Backend:} Node.js, FastAPI, GraphQL, REST APIs, WebSockets, Caching, Prisma \\
+\textbf{Databases, Cloud and Tools:} PostgreSQL, MongoDB, DuckDB, AWS, Docker, CI/CD, Git, GitHub, Postman, Cursor \\
+\textbf{AI:} Generative AI, Prompt Engineering, LangChain, Model Context Protocol (MCP) servers \\
+\textbf{CS Fundamentals:} Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks
 
 %-----------EXPERIENCE-----------------
 \section{Experience}
 \resumeSubHeadingListStart
   \resumeSubheading
     {Clear (formerly ClearTax)}{Bengaluru, KA}
-    {Software Engineer \;|\; 1.2 years}{Nov 2025 -- Present}
+    {Software Engineer}{Nov 2025 -- Present}
     \resumeItemListStart
-      \resumeItem{\textbf{Backend:} Design, build and test production APIs with \textbf{GraphQL} and \textbf{FastAPI} (Python), owning features from schema design to release, with tests that keep services reliable.}
-      \resumeItem{\textbf{Mobile:} Ship features in the \textbf{React Native} and \textbf{Android} app, and debug and fix platform-specific issues in production.}
-      \resumeItem{\textbf{Full stack:} Work across backend and app, so a feature goes from API to screen without hand-offs.}
+      \resumeItem{Cut \textbf{AI chatbot} latency by \textbf{67\%} (18s to 6s) through model switching, caching and prompt tuning.}
+      \resumeItem{Achieved \textbf{90\%+ accuracy} parsing crypto exchange tax files using templates, surfacing errors across services to the frontend.}
+      \resumeItem{Introduced \textbf{GraphQL} in the \textbf{React Native} app, replacing multiple API calls and endpoints with one read endpoint.}
+      \resumeItem{Used \textbf{DuckDB} for on-the-fly computations, lowering API latency and simplifying logic.}
+      \resumeItem{Upgraded \textbf{Java 12 to 17} and migrated the app to React Native's \textbf{New Architecture}.}
+      \resumeItem{Debugged and fixed \textbf{payment-related} production bugs in a large codebase.}
+      \resumeItem{Automated app releases to the \textbf{App Store} and \textbf{Play Console}.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -136,17 +140,18 @@
 \section{Projects}
 \resumeSubHeadingListStart
   \expSubheading
-    {Music Labs (Realtime)}{React.js, Postgres, Typescript}{\href{https://github.com/noogler-eng/Music-Labs}{Github}}
+    {Music Labs}{TypeScript, React.js, PostgreSQL, WebSockets}{\href{https://github.com/noogler-eng/Music-Labs}{github.com/noogler-eng/Music-Labs}}
     \resumeItemListStart
-      \resumeItem{Built an app that connects people across states and countries to listen to music synchronously, increasing community engagement. Replaced long API calls with WebSockets, improving sync efficiency by 70\%.}
-      \resumeItem{Led the transition to RESTful APIs with CRUD functionalities, implementing admin sections and user modules.}
+      \resumeItem{Built a real-time app that lets listeners in different locations play music in sync.}
+      \resumeItem{Replaced long-running API calls with \textbf{WebSockets}, improving sync efficiency by 70\%.}
+      \resumeItem{Developed REST APIs with full CRUD for the admin and user modules.}
     \resumeItemListEnd
 
   \expSubheading
-    {Splitmate-app}{Typescript, React-Native, Nativewind}{\href{https://github.com/noogler-eng/expense-tracker}{Android App Package}}
+    {Splitmate}{TypeScript, React Native, NativeWind}{\href{https://github.com/noogler-eng/expense-tracker}{github.com/noogler-eng/expense-tracker}}
     \resumeItemListStart
-      \resumeItem{Developed \textbf{Splitmate}, a lightweight React Native application for managing shared expenses with friends. Implemented features like bill splitting, adding payments to friends, and offline-first local data storage.}
-      \resumeItem{Optimized for efficiency with small app size, ensuring smooth performance even on low-resource devices. Added share-history-to-WhatsApp with proper formatting in one click.}
+      \resumeItem{Developed an Android expense-sharing app with bill splitting, payments between friends and \textbf{offline-first} local storage.}
+      \resumeItem{Kept the app small so it runs smoothly on low-resource devices, and added one-tap sharing of formatted history to WhatsApp.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -154,29 +159,28 @@
 \section{Achievements}
 \resumeSubHeadingListStart
   \expSubheading
-    {Clear Hackathon Season 4 --- \textbf{Winning Team}}{Team ``Stop Loss'', Rs.~1,75,000 prize}{2026}
+    {Clear Hackathon Season 4, Winning Team}{Team ``Stop Loss'', Rs.~1,75,000 prize}{2026}
     \resumeItemListStart
-      \resumeItem{Selected as one of three winning teams out of \textbf{40+} teams competing across functions in Clear's largest internal hackathon; winning projects were taken forward into production.}
-      \resumeItem{Built the project with a five-member cross-functional team under a fixed hackathon deadline.}
+      \resumeItem{One of 3 winners among \textbf{40+} cross-functional teams; built with a 5-member team, and winning projects were taken into production.}
     \resumeItemListEnd
-\resumeSubHeadingListEnd
-
-%----------EXTRACURRICULAR----------
-\section{Extracurricular}
-\resumeSubHeadingListStart
   \expSubheading
-    {Eth-India 2023}{Volunteer, Tech Team}{}
+    {Problem Solving}{LeetCode}{}
     \resumeItemListStart
-      \resumeItem{Volunteered at Asia’s largest blockchain hackathon, efficiently managing Wi-Fi systems to ensure seamless connectivity for participants.}
+      \resumeItem{Solved \textbf{550+} data structures and algorithms problems, and completed the SQL 50 set.}
     \resumeItemListEnd
-
-    \expSubheading
-    {Problem Solving}{Data Structures and Algorithms, SQL}{}
+  \expSubheading
+    {ETHIndia 2023}{Volunteer, Tech Team}{}
     \resumeItemListStart
-      \resumeItem{Solved 550+ high-quality problems, optimising for better time and space complexity.}
-      \resumeItem{Accomplished Leetcode SQL queries, solving top 50 problems.}
+      \resumeItem{Managed Wi-Fi for participants at Asia's largest blockchain hackathon.}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
-%-------------------------------------------
+%-----------EDUCATION-----------------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Dayananda Sagar College of Engineering}{Bengaluru, KA}
+    {B.E. in Information Science (VTU); SGPA: 9.0}{2022 -- 2026}
+\resumeSubHeadingListEnd
+
 \end{document}
